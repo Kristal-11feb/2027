@@ -768,3 +768,65 @@ function initButtonHeartBloom(perPress = 9) {
 initPetalsAndHearts(28);
 initCosmosStars(42);
 initButtonHeartBloom(9);
+
+const finalSurpriseBtn = document.getElementById("finalSurpriseBtn");
+
+if (finalSurpriseBtn) {
+  finalSurpriseBtn.addEventListener("click", () => {
+    const overlay = document.createElement("div");
+    overlay.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "background:#000",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "z-index:99999"
+    ].join(";");
+
+    const video = document.createElement("video");
+    video.src = "./clip4.mp4";
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.style.cssText = "width:100%;height:100%;object-fit:contain;background:#000;";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.textContent = "×";
+    closeBtn.setAttribute("aria-label", "Close video");
+    closeBtn.style.cssText = [
+      "position:fixed",
+      "top:16px",
+      "right:20px",
+      "background:rgba(255,255,255,0.15)",
+      "color:#fff",
+      "border:none",
+      "border-radius:999px",
+      "width:40px",
+      "height:40px",
+      "font-size:24px",
+      "cursor:pointer",
+      "z-index:100000"
+    ].join(";");
+
+    const cleanup = () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      document.removeEventListener("keydown", onKeyDown);
+      overlay.remove();
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") cleanup();
+    };
+
+    closeBtn.addEventListener("click", cleanup);
+    document.addEventListener("keydown", onKeyDown);
+
+    overlay.append(video, closeBtn);
+    document.body.appendChild(overlay);
+    video.play().catch(() => {});
+  });
+}
