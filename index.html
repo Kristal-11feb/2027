@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Comic+Neue:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Comic+Neue:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="cosmos-stars" id="cosmosStars" aria-hidden="true"></div>
+  <div class="ambient-petals" id="ambientPetals"></div>
+  <canvas id="confettiCanvas"></canvas>
+  <canvas id="splashCanvas"></canvas>
+
+  <audio id="bgMusic" preload="auto"></audio>
+  <div class="top-controls">
+    <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+      Music: Off
+    </button>
+  </div>
+
+  <!-- Gate Screen -->
+  <section id="gateScreen" class="screen active">
+    <div class="glass-card">
+      <div class="lock-icon">✨</div>
+      <span class="badge">New Year 2027</span>
+      <h1>A Midnight Keepsake</h1>
+      <p class="subtitle">Enter the passcode for the surprise🥳.</p>
+      <form id="gateForm" novalidate>
+        <input id="passcodeInput" type="password" autocomplete="off" placeholder="Secret Code" required />
+        <button class="primary-btn" type="submit">Unlock 2027</button>
+      </form>
+      <p id="gateHint" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- Main Experience Screen -->
+  <section id="surpriseScreen" class="screen hidden">
+    <main class="stage" id="stage">
+      <!-- Persistent Non-Blocking Countdown Strip -->
+      <aside id="persistentCountdown" class="countdown-ribbon hidden" aria-label="2027 Countdown">
+        <span class="ribbon-label">2027 In</span>
+        <div class="ribbon-units">
+          <span><strong id="hudDays">00</strong>d</span>
+          <span><strong id="hudHours">00</strong>h</span>
+          <span><strong id="hudMins">00</strong>m</span>
+          <span><strong id="hudSecs">00</strong>s</span>
+        </div>
+      </aside>
+
+      <div class="intro-text">
+        <h1 id="coverTitle">Happy New Year 2027</h1>
+        <p id="coverSubtitle">Every season with you made the last one unforgettable.</p>
+      </div>
+
+      <div class="experience-grid">
+        <div class="center-column">
+          <!-- Celestial Opening Portal + Letter -->
+          <div id="portalStage">
+            <!-- Celestial Bloom Portal -->
+            <div class="portal-scene" id="portal" role="button" tabindex="0" aria-label="Ignite 2027 celestial portal">
+              <div class="portal-halo"></div>
+              <div class="portal-ring outer-ring"></div>
+              <div class="portal-ring inner-ring"></div>
+              <div class="portal-petals" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <button class="portal-core" type="button" tabindex="-1">
+                <span class="portal-year">2027</span>
+                <span class="portal-sub">Ignite</span>
+              </button>
+              <div class="portal-shockwave" aria-hidden="true"></div>
+            </div>
+            <div class="tap-hint">Tap the celestial seal to bloom your 2027 letter</div>
+
+            <!-- Letter Card -->
+            <section class="letter-card" aria-live="polite">
+              <div class="letter-meta">
+                <div class="letter-greeting" id="letterGreeting"></div>
+                <div class="letter-date" id="letterDate"></div>
+              </div>
+              <div class="letter-body" id="letterBody"></div>
+              <div class="letter-footer">
+                <div>
+                  <div class="signature-label" id="signatureLabel"></div>
+                  <div class="signature-name" id="signatureName"></div>
+                </div>
+                <div class="actions-inline">
+                  <button class="primary-btn compact-btn" id="continueFromLetterBtn" type="button">Continue</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Glass Card Stages -->
+          <div id="mainCard" class="glass-card hidden">
+            <!-- 1. Sky Lantern & Countdown Stage -->
+            <div id="countdownStage" class="hidden">
+              <span class="badge">Midnight Sparkler</span>
+              <h2>Counting Down to 2027</h2>
+              <p id="typedGreeting" class="typed-text"></p>
+              <div class="countdown-grid" id="countdownGrid">
+                <div><span id="cdDays">00</span><small>Days</small></div>
+                <div><span id="cdHours">00</span><small>Hours</small></div>
+                <div><span id="cdMins">00</span><small>Min</small></div>
+                <div><span id="cdSecs">00</span><small>Sec</small></div>
+              </div>
+              <div class="lantern-box">
+                <input id="wishInput" type="text" maxlength="90" placeholder="Write one wish for 2027..." />
+                <button id="releaseLanternBtn" class="secondary-btn" type="button">🏮 Release Sky Lantern</button>
+                <p id="lanternStatus" class="hint"></p>
+              </div>
+              <div class="album-controls">
+                <button id="celebrateNowBtn" class="secondary-btn" type="button">🎆 Sparkler Burst 2027</button>
+                <button id="continueToMemoriesBtn" class="primary-btn" type="button">Continue</button>
+              </div>
+            </div>
+
+            <!-- 2. Pulled Memory Photo Tabs Stage (Photos Only) -->
+            <div id="threadStackStage" class="thread-stage hidden">
+              <div class="album-header">
+                <div class="album-kicker">Heart-Thread Keepsake</div>
+                <h2>See Your Photo Memories</h2>
+                <p id="threadDeckStatus" class="album-indicator">Tap a photo tab to reveal each memory.</p>
+              </div>
+              <div class="thread-deck-toolbar">
+                <button id="playReelBtn" class="primary-btn compact-btn" type="button">▶ Auto-Play</button>
+                <button id="cycleDeckBtn" class="secondary-btn compact-btn" type="button">Cycle Stack</button>
+              </div>
+              <div id="threadDeck" class="thread-deck" aria-live="polite"></div>
+              <div class="album-controls">
+                <button id="backToLanternsBtn" class="secondary-btn" type="button">Back to Lanterns</button>
+                <button id="openAlbumBtn" class="primary-btn" type="button">Open Video Album</button>
+              </div>
+            </div>
+
+            <!-- 3. Video-Only Album Stage -->
+            <div id="albumStage" class="album-stage hidden">
+              <div class="album-header">
+                <div class="album-kicker">2026 Video Vault</div>
+                <h2>Video Album</h2>
+                <p id="albumIndicator" class="album-indicator">Video 1 of 3</p>
+              </div>
+              <div class="album-spread-scene">
+                <div class="album-single-book">
+                  <div class="album-spine"></div>
+                  <div class="album-ribbon"></div>
+                  <div id="albumCurrentPage" class="album-leaf"></div>
+                  <div id="albumFlipSheet" class="album-flip-sheet hidden">
+                    <div id="albumFlipFront" class="flip-face"></div>
+                    <div id="albumFlipBack" class="flip-face flip-back"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="album-controls">
+                <button id="prevPageBtn" class="secondary-btn" type="button">Previous Video</button>
+                <button id="nextPageBtn" class="primary-btn" type="button">Next Video</button>
+              </div>
+              <div class="replay-row">
+                <button id="continueFromAlbumBtn" class="primary-btn" type="button">Continue</button>
+              </div>
+            </div>
+
+            <!-- 4. 3-Page Handwritten Wishes Stage -->
+            <div id="wishesStage" class="wishes-stage hidden">
+              <div class="wishes-header">
+                <div class="album-kicker">New Year Letter</div>
+                <h2>Three Promises for 2027</h2>
+                <p id="letterIndicator" class="album-indicator">Page 1 of 3</p>
+              </div>
+              <article class="vintage-paper">
+                <div class="vintage-stamp">2027</div>
+                <h3 id="vintageHeading" class="vintage-heading"></h3>
+                <div id="vintageLetterBody" class="vintage-letter-body"></div>
+                <div id="vintageSignoff" class="vintage-signoff"></div>
+              </article>
+              <div class="album-controls">
+                <button id="prevLetterBtn" class="secondary-btn" type="button">Previous Page</button>
+                <button id="nextLetterBtn" class="primary-btn" type="button">Next Page</button>
+              </div>
+            </div>
+
+            <!-- 5. Final Reel Stage -->
+            <div id="timelapseStage" class="timelapse-stage hidden">
+              <div class="album-header">
+                <div class="album-kicker">One Last Clip</div>
+                <h2>Here’s to 2027</h2>
+              </div>
+              <div class="final-video-card">
+                <video id="childhoodVideo" src="videos/newyear-2027.mp4" playsinline preload="metadata" controls></video>
+                <div class="timelapse-scrub-bar">
+                  <div id="timelapseFill" class="timelapse-fill"></div>
+                </div>
+              </div>
+              <div class="album-controls">
+                <button id="backToLetterBtn" class="secondary-btn" type="button">Back to Letter</button>
+                <button id="toPoeticFinaleBtn" class="primary-btn" type="button">Grand Finale</button>
+              </div>
+            </div>
+
+            <!-- 6. Staggered Poetic Finale Stage -->
+            <div id="poeticStage" class="poetic-stage hidden">
+              <div class="album-header">
+                <div class="album-kicker">Midnight Lines</div>
+              </div>
+              <div id="poeticLines" class="poetic-lines"></div>
+              <div class="album-controls">
+                <button id="backToReelFromPoeticBtn" class="secondary-btn" type="button">Back to Letter</button>
+                <button id="replaySurpriseBtn" class="replay-btn" type="button">Replay From Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>
